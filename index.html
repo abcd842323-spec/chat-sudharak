@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Sudharak — Daily Chat Checker | By Mahesh Kumar</title>
+<meta name="description" content="Roz ki chat likho, galti sudharo — English, Hindi aur Hinglish. Free online chat grammar checker. By Mahesh Kumar.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; background: #f4f6f8; color: #1c2733; line-height: 1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px; }
+  header { text-align: center; padding: 18px 8px 6px; }
+  header h1 { font-size: 30px; color: #0d6e3f; }
+  header p { color: #5a6b7a; font-size: 15px; margin-top: 4px; }
+  .badge { display: inline-block; background: #e6f4ec; color: #0d6e3f; border: 1px solid #bfe3cd; border-radius: 20px; padding: 2px 12px; font-size: 12px; margin-top: 8px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-top: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  label { font-weight: 700; font-size: 15px; display: block; margin-bottom: 6px; }
+  textarea#input { width: 100%; min-height: 130px; border: 2px solid #cbd5e1; border-radius: 10px; padding: 12px; font-size: 16px; line-height: 1.6; resize: vertical; font-family: inherit; }
+  textarea#input:focus { outline: none; border-color: #0d6e3f; }
+  .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  button { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; padding: 12px 20px; }
+  .btn-primary { background: #0d6e3f; color: #fff; flex: 1; min-width: 160px; }
+  .btn-primary:hover { background: #0a5a33; }
+  .btn-primary:disabled { background: #94a3b8; cursor: wait; }
+  .btn-secondary { background: #e2e8f0; color: #1c2733; }
+  .examples { margin-top: 12px; }
+  .examples span { font-size: 13px; color: #5a6b7a; font-weight: 700; }
+  .chip { display: inline-block; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; border-radius: 20px; padding: 5px 12px; font-size: 13px; margin: 4px 4px 0 0; cursor: pointer; font-family: inherit; }
+  .chip:hover { background: #dbe4ff; }
+  #status { margin-top: 10px; font-size: 14px; color: #5a6b7a; min-height: 20px; }
+  #status .note { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 8px 10px; display: block; margin-top: 6px; }
+  .hidden { display: none !important; }
+  .count { font-size: 18px; font-weight: 800; color: #0d6e3f; }
+  .count.zero { color: #0d6e3f; }
+  .highlight { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 16px; line-height: 1.9; margin-top: 10px; white-space: pre-wrap; word-wrap: break-word; }
+  mark.err { background: #fde68a; color: #7c2d12; border-bottom: 2px solid #f59e0b; border-radius: 3px; padding: 0 2px; cursor: pointer; }
+  mark.err.active { background: #fbbf24; outline: 2px solid #b45309; }
+  .err-card { border: 1px solid #e2e8f0; border-left: 4px solid #f59e0b; border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: #fff; }
+  .err-card .wrong { color: #b91c1c; text-decoration: line-through; font-weight: 700; }
+  .err-card .arrow { color: #5a6b7a; margin: 0 6px; }
+  .err-card .right { color: #0d6e3f; font-weight: 700; }
+  .err-card .why { font-size: 14px; color: #475569; margin-top: 4px; }
+  .err-card .src { font-size: 11px; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: .4px; }
+  textarea#corrected { width: 100%; min-height: 100px; border: 2px solid #bbf7d0; background: #f0fdf4; border-radius: 10px; padding: 12px; font-size: 16px; line-height: 1.6; resize: vertical; font-family: inherit; margin-top: 8px; }
+  .copy-ok { color: #0d6e3f; font-weight: 700; font-size: 14px; margin-left: 8px; }
+  .ad-slot { text-align: center; margin-top: 18px; }
+  .ad-label { font-size: 11px; color: #94a3b8; letter-spacing: 1px; text-transform: uppercase; }
+  .tips-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+  .tip-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .tip-box h3 { font-size: 15px; color: #0d6e3f; }
+  .tip-box p { font-size: 14px; color: #475569; margin-top: 4px; }
+  footer { text-align: center; color: #94a3b8; font-size: 13px; margin-top: 22px; line-height: 1.8; }
+  @media (min-width: 600px) { .tips-grid { grid-template-columns: 1fr 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>✍️ Chat Sudharak</h1>
+    <p>Daily Chat Checker — Roz ki chat likho, galti sudharo</p>
+    <div class="badge">English · हिंदी · Hinglish — Free</div>
+  </header>
+
+  <div class="card">
+    <label for="input">Apna message yahan likho ya paste karo 👇</label>
+    <textarea id="input" placeholder="Jaise: I recieve your message yesterday… ya — mene aapko kal message kiya tha…"></textarea>
+    <div class="btn-row">
+      <button class="btn-primary" id="checkBtn">✓ Check karo</button>
+      <button class="btn-secondary" id="clearBtn">Saaf karo</button>
+    </div>
+    <div class="examples">
+      <span>Example try karo:</span><br>
+      <button class="chip" data-ex="en">🇬🇧 English sample</button>
+      <button class="chip" data-ex="hi">🇮🇳 हिंदी sample</button>
+      <button class="chip" data-ex="hinglish">💬 Hinglish sample</button>
+    </div>
+    <div id="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="count" id="count"></div>
+    <div class="highlight" id="highlight"></div>
+    <div id="cards"></div>
+    <label for="corrected" style="margin-top:14px;">✅ Sahi kiya hua text</label>
+    <textarea id="corrected" readonly></textarea>
+    <div class="btn-row">
+      <button class="btn-primary" id="copyBtn">📋 Copy karo</button>
+      <span class="copy-ok hidden" id="copyOk">Copied ✓</span>
+    </div>
+  </div>
+
+  <div class="ad-slot" aria-label="Advertisement">
+    <p class="ad-label">Advertisement · विज्ञापन</p>
+    <!-- Adsterra Native Banner 32501604 -->
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '32501604',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/32501604/invoke.js"></script>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:17px;">Roz 1 minute me chat sudharo 💡</h2>
+    <div class="tips-grid">
+      <div class="tip-box"><h3>1. Bhejne se pehle check karo</h3><p>WhatsApp, Gmail ya Facebook par bhejane se pehle yahan paste karo — galti pakdi jayegi.</p></div>
+      <div class="tip-box"><h3>2. 'Kyun galat hai' padho</h3><p>Har galti ke neeche wajah likhi hoti hai — ek baar padhoge to dobara nahi hogi.</p></div>
+      <div class="tip-box"><h3>3. Your / You're yaad rakho</h3><p>'Your' ka matlab 'tumhara', 'You're' ka matlab 'you are' — ye sabse aam galti hai.</p></div>
+    </div>
+  </div>
+
+  <footer>
+    By Mahesh Kumar<br>
+    English check: LanguageTool free API + built-in list · Hindi/Hinglish: built-in list se (LanguageTool free API Hindi support nahi karta)<br>
+    Tumhara text sirf check ke liye bheja jata hai, save nahi hota.
+  </footer>
+</div>
+
+<script>
+/* Chat Sudharak — shared correction engine.
+   Used by: web tool (index.html), extension popup (popup.js), extension content script (content.js).
+   No DOM access here — pure logic, works in browser and Node.
+   Sources: (a) LanguageTool free public API for English (api.languagetool.org),
+   (b) built-in list below for English confusables, Roman Hindi (Hinglish)
+   and Devanagari Hindi. IMPORTANT: LanguageTool free API does NOT support
+   Hindi ('hi' is not a known language code — verified 6 Dec 2026), so Hindi
+   is checked with the built-in list only. That is stated honestly in the UI. */
+
+(function (root) {
+  "use strict";
+
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  // English word with ASCII word boundaries.
+  function W(word) { return new RegExp("\\b" + esc(word) + "\\b", "gi"); }
+
+  // Devanagari phrase with Devanagari-aware boundaries (\b is ASCII-only,
+  // so it fails for Devanagari — use explicit separators instead).
+  // Group 1 = leading separator, Group 2 = the wrong phrase.
+  function D(phrase) {
+    return new RegExp("(^|[\\s.,!?;:\"'()\\[\\]।])(" + esc(phrase) + ")(?=[\\s.,!?;:\"'()\\[\\]।]|$)", "g");
+  }
+
+  function matchCase(src, rep) {
+    if (!src || !rep) return rep;
+    if (src === src.toUpperCase() && /[A-Z]/.test(src)) return rep.toUpperCase();
+    if (src[0] === src[0].toUpperCase() && /[A-Za-z]/.test(src[0]))
+      return rep.charAt(0).toUpperCase() + rep.slice(1);
+    return rep;
+  }
+
+  // Each rule: { re, rep (string or function(match)->string), why (Hinglish 1 line), kind }
+  // kind: 'en' (always applied), 'roman' (only when text looks Roman-Hindi),
+  //       'dev'  (only when text contains Devanagari).
+  var RULES = [
+    // ---- English spelling (common) ----
+    { re: W("recieve"), rep: "receive", why: "'receive' ki spelling me i ke baad e, phir i aata hai — 'recieve' galat hai.", kind: "en" },
+    { re: W("adress"), rep: "address", why: "'address' me double d aur double s hota hai.", kind: "en" },
+    { re: W("seperate"), rep: "separate", why: "'separate' me 'par' wala 'a' aata hai — 'seperate' galat hai.", kind: "en" },
+    { re: W("definately"), rep: "definitely", why: "Sahi spelling 'definitely' hai — 'finite' se bana hai.", kind: "en" },
+    { re: W("occured"), rep: "occurred", why: "'occurred' me double c aur double r hota hai.", kind: "en" },
+    { re: W("neccessary"), rep: "necessary", why: "'necessary' me ek c aur double s hota hai.", kind: "en" },
+    { re: W("accomodate"), rep: "accommodate", why: "'accommodate' me double c aur double m hota hai.", kind: "en" },
+    { re: W("embarass"), rep: "embarrass", why: "'embarrass' me double r aur double s hota hai.", kind: "en" },
+    { re: W("millenium"), rep: "millennium", why: "'millennium' me double l aur double n hota hai.", kind: "en" },
+    { re: W("untill"), rep: "until", why: "'until' me ek hi l hota hai.", kind: "en" },
+    { re: W("tommorow"), rep: "tomorrow", why: "'tomorrow' me double m aur ek r hota hai.", kind: "en" },
+    { re: W("writting"), rep: "writing", why: "'writing' me ek hi t hota hai.", kind: "en" },
+    { re: W("grammer"), rep: "grammar", why: "'grammar' me double m aur 'ar' aata hai.", kind: "en" },
+    { re: W("enviroment"), rep: "environment", why: "'environment' me 'n' ke baad 'ment' aata hai.", kind: "en" },
+    { re: W("goverment"), rep: "government", why: "'government' me 'govern' + 'ment' hota hai.", kind: "en" },
+    { re: W("buisness"), rep: "business", why: "'business' me 'busi' ke baad 'ness' aata hai.", kind: "en" },
+    { re: W("Febuary"), rep: "February", why: "'February' me pehla 'r' bhi likha jata hai.", kind: "en" },
+    { re: W("libary"), rep: "library", why: "'library' me 'r' ke baad 'ary' aata hai.", kind: "en" },
+    { re: W("calender"), rep: "calendar", why: "'calendar' me 'dar' hota hai, 'der' nahi.", kind: "en" },
+    { re: W("freind"), rep: "friend", why: "'friend' me i ke baad e aata hai — 'i before e' wala rule.", kind: "en" },
+    { re: W("thier"), rep: "their", why: "'their' me 'the' ke baad 'ir' aata hai.", kind: "en" },
+    { re: W("independant"), rep: "independent", why: "'independent' me 'dent' hota hai, 'dant' nahi.", kind: "en" },
+    { re: W("posession"), rep: "possession", why: "'possession' me double s aur double s hota hai.", kind: "en" },
+    { re: W("accidently"), rep: "accidentally", why: "'accidentally' me double l hota hai.", kind: "en" },
+    { re: W("basicly"), rep: "basically", why: "'basically' me 'basic' + 'ally' hota hai.", kind: "en" },
+    { re: W("finaly"), rep: "finally", why: "'finally' me double l hota hai.", kind: "en" },
+    { re: W("realy"), rep: "really", why: "'really' me double l hota hai.", kind: "en" },
+    { re: W("withing"), rep: "within", why: "'within' me 'in' hota hai, 'ing' nahi.", kind: "en" },
+    { re: W("harrassment"), rep: "harassment", why: "'harassment' me ek r aur double s hota hai.", kind: "en" },
+    { re: W("pronounciation"), rep: "pronunciation", why: "'pronunciation' me 'nun' hota hai, 'noun' nahi.", kind: "en" },
+    { re: W("supercede"), rep: "supersede", why: "'supersede' me 'sede' hota hai, 'cede' nahi.", kind: "en" },
+    { re: W("publically"), rep: "publicly", why: "'publicly' me 'lic' ke baad 'ly' aata hai.", kind: "en" },
+    { re: W("dissapear"), rep: "disappear", why: "'disappear' me double p hota hai.", kind: "en" },
+    { re: W("existance"), rep: "existence", why: "'existence' me 'ence' hota hai, 'ance' nahi.", kind: "en" },
+    { re: W("arguement"), rep: "argument", why: "'argument' me 'e' nahi aata — 'argue' se 'argument'.", kind: "en" },
+    { re: W("begginer"), rep: "beginner", why: "'beginner' me double n hota hai.", kind: "en" },
+    { re: W("collegue"), rep: "colleague", why: "'colleague' me double l aur 'gue' aata hai.", kind: "en" },
+    { re: W("noticable"), rep: "noticeable", why: "'noticeable' me 'e' rehta hai — 'notice' + 'able'.", kind: "en" },
+    { re: W("comming"), rep: "coming", why: "'coming' me ek hi m hota hai.", kind: "en" },
+    // ---- English confusables (safe patterns only) ----
+    { re: /\byour welcome\b/gi, rep: "you're welcome", why: "'You are welcome' kehna hai, isliye 'you're' (you + are) chahiye, 'your' nahi.", kind: "en" },
+    { re: /\byour (right|wrong|sure|welcome|not|ready|late|early|happy|sad|busy|free|here|there|going|coming|doing|working|looking|talking|waiting|sleeping|eating|trying|thinking|playing|watching|leaving)\b/gi, rep: function (m) { return "you're " + m[1]; }, why: "Yahan 'you are' ka matlab hai, isliye 'you're' chahiye, 'your' nahi.", kind: "en" },
+    { re: /\btheir\s+(going|coming|doing|playing|watching|leaving)\b/gi, rep: function (m) { return "they're " + m[1]; }, why: "'They are' ke liye 'they're' chahiye — 'their' ka matlab 'unka' hota hai.", kind: "en" },
+    { re: /\bits (a|an|the)\b/gi, rep: function (m) { return "it's " + m[1]; }, why: "'It is' ke liye 'it's' (apostrophe wala) chahiye — 'its' ka matlab 'iska' hota hai.", kind: "en" },
+    { re: /\bto (much|many)\b/gi, rep: function (m) { return "too " + m[1]; }, why: "'Too much/many' me 'too' aata hai (matlab 'bahut zyada') — 'to' nahi.", kind: "en" },
+    { re: /\b(I|we|they|you|dont|don't)\s+loose\b/gi, rep: function (m) { return m[1] + " lose"; }, why: "'Lose' ka matlab haarna hota hai, 'loose' ka matlab dheela hota hai.", kind: "en" },
+    { re: /\bto loose\b/gi, rep: "to lose", why: "'To lose' hota hai (haarna) — 'loose' ka matlab dheela hota hai.", kind: "en" },
+    { re: /\b(better|more|rather|less)\s+then\b/gi, rep: function (m) { return m[1] + " than"; }, why: "Comparison me 'than' aata hai, 'then' ka matlab 'phir/tab' hota hai.", kind: "en" },
+    { re: /\b(could|should|would)\s+of\b/gi, rep: function (m) { return m[1] + " have"; }, why: "'Could have' hota hai — 'could of' galat hai (bolne me 'could've' jaisa lagta hai).", kind: "en" },
+    { re: W("alot"), rep: "a lot", why: "'A lot' do alag words hain — 'alot' ek word nahi hota.", kind: "en" },
+    { re: W("infact"), rep: "in fact", why: "'In fact' do alag words hain.", kind: "en" },
+    { re: W("inspite"), rep: "in spite", why: "'In spite' do alag words hain.", kind: "en" },
+    { re: W("aswell"), rep: "as well", why: "'As well' do alag words hain.", kind: "en" },
+    { re: W("atleast"), rep: "at least", why: "'At least' do alag words hain.", kind: "en" },
+    // ---- Missing apostrophes ----
+    { re: W("didnt"), rep: "didn't", why: "'Didn't' me apostrophe aata hai (did + not).", kind: "en" },
+    { re: W("dont"), rep: "don't", why: "'Don't' me apostrophe aata hai (do + not).", kind: "en" },
+    { re: W("cant"), rep: "can't", why: "'Can't' me apostrophe aata hai (can + not).", kind: "en" },
+    { re: W("wont"), rep: "won't", why: "'Won't' me apostrophe aata hai (will + not).", kind: "en" },
+    { re: W("isnt"), rep: "isn't", why: "'Isn't' me apostrophe aata hai (is + not).", kind: "en" },
+    { re: W("arent"), rep: "aren't", why: "'Aren't' me apostrophe aata hai (are + not).", kind: "en" },
+    { re: W("wasnt"), rep: "wasn't", why: "'Wasn't' me apostrophe aata hai (was + not).", kind: "en" },
+    { re: W("couldnt"), rep: "couldn't", why: "'Couldn't' me apostrophe aata hai (could + not).", kind: "en" },
+    { re: W("shouldnt"), rep: "shouldn't", why: "'Shouldn't' me apostrophe aata hai (should + not).", kind: "en" },
+    { re: W("wouldnt"), rep: "wouldn't", why: "'Wouldn't' me apostrophe aata hai (would + not).", kind: "en" },
+    { re: W("havent"), rep: "haven't", why: "'Haven't' me apostrophe aata hai (have + not).", kind: "en" },
+    { re: W("hasnt"), rep: "hasn't", why: "'Hasn't' me apostrophe aata hai (has + not).", kind: "en" },
+    { re: W("im"), rep: "I'm", why: "'I'm' me apostrophe aata hai (I + am).", kind: "en" },
+    { re: W("ive"), rep: "I've", why: "'I've' me apostrophe aata hai (I + have).", kind: "en" },
+    { re: W("youre"), rep: "you're", why: "'You're' me apostrophe aata hai (you + are).", kind: "en" },
+    { re: W("theyre"), rep: "they're", why: "'They're' me apostrophe aata hai (they + are).", kind: "en" },
+    { re: W("hes"), rep: "he's", why: "'He's' me apostrophe aata hai (he + is).", kind: "en" },
+    { re: W("shes"), rep: "she's", why: "'She's' me apostrophe aata hai (she + is).", kind: "en" },
+    { re: W("thats"), rep: "that's", why: "'That's' me apostrophe aata hai (that + is).", kind: "en" },
+    { re: W("whats"), rep: "what's", why: "'What's' me apostrophe aata hai (what + is).", kind: "en" },
+    { re: W("lets"), rep: "let's", why: "'Let's' me apostrophe aata hai (let + us).", kind: "en" },
+    { re: W("heres"), rep: "here's", why: "'Here's' me apostrophe aata hai (here + is).", kind: "en" },
+    { re: W("theres"), rep: "there's", why: "'There's' me apostrophe aata hai (there + is).", kind: "en" },
+    // ---- Capital I ----
+    { re: /\bi\b/g, rep: "I", why: "English me 'I' hamesha capital letter me likha jata hai.", kind: "en" },
+    // ---- Roman Hindi (Hinglish mode only) ----
+    { re: W("mene"), rep: "maine", why: "Sahi Roman spelling 'maine' hai — 'mene' galat likha jata hai.", kind: "roman" },
+    { re: W("muje"), rep: "mujhe", why: "Sahi spelling 'mujhe' hai — 'muje' me h chhoot gaya.", kind: "roman" },
+    { re: W("tuje"), rep: "tujhe", why: "Sahi spelling 'tujhe' hai — 'tuje' me h chhoot gaya.", kind: "roman" },
+    { re: W("apko"), rep: "aapko", why: "Sahi spelling 'aapko' hai — 'apko' me ek a kam hai.", kind: "roman" },
+    { re: W("acha"), rep: "achha", why: "Sahi spelling 'achha' hai.", kind: "roman" },
+    { re: W("bhot"), rep: "bahut", why: "Sahi spelling 'bahut' hai — 'bhot' chat wali shortcut hai.", kind: "roman" },
+    { re: W("bohot"), rep: "bahut", why: "Sahi spelling 'bahut' hai.", kind: "roman" },
+    { re: W("kyu"), rep: "kyun", why: "Sahi spelling 'kyun' hai — end me n aata hai.", kind: "roman" },
+    { re: W("kyuon"), rep: "kyun", why: "Sahi spelling 'kyun' hai.", kind: "roman" },
+    { re: W("rha"), rep: "raha", why: "Sahi spelling 'raha' hai — 'rha' shortcut hai.", kind: "roman" },
+    { re: W("rhi"), rep: "rahi", why: "Sahi spelling 'rahi' hai — 'rhi' shortcut hai.", kind: "roman" },
+    { re: W("rhe"), rep: "rahe", why: "Sahi spelling 'rahe' hai — 'rhe' shortcut hai.", kind: "roman" },
+    { re: W("thik"), rep: "theek", why: "Sahi spelling 'theek' hai.", kind: "roman" },
+    { re: /\bsamaj (nahi|aa|gaya|me)\b/gi, rep: function (m) { return "samajh " + m[1]; }, why: "'Samajh' (samajhna) me h aata hai — 'samaj' ka matlab samaj (society) hota hai.", kind: "roman" },
+    { re: W("jarur"), rep: "zaroor", why: "Sahi spelling 'zaroor' hai.", kind: "roman" },
+    { re: W("jrur"), rep: "zaroor", why: "Sahi spelling 'zaroor' hai — 'jrur' shortcut hai.", kind: "roman" },
+    { re: W("sukriya"), rep: "shukriya", why: "Sahi spelling 'shukriya' hai.", kind: "roman" },
+    { re: W("aj"), rep: "aaj", why: "Sahi spelling 'aaj' hai — double a aata hai.", kind: "roman" },
+    { re: W("abi"), rep: "abhi", why: "Sahi spelling 'abhi' hai — 'abi' me h chhoot gaya.", kind: "roman" },
+    { re: W("yaha"), rep: "yahan", why: "Sahi spelling 'yahan' hai — end me n aata hai.", kind: "roman" },
+    { re: W("waha"), rep: "wahan", why: "Sahi spelling 'wahan' hai — end me n aata hai.", kind: "roman" },
+    { re: W("kese"), rep: "kaise", why: "Sahi spelling 'kaise' hai.", kind: "roman" },
+    { re: W("kyuki"), rep: "kyunki", why: "Sahi spelling 'kyunki' hai.", kind: "roman" },
+    { re: W("fir"), rep: "phir", why: "Sahi spelling 'phir' hai.", kind: "roman" },
+    { re: W("bataoo"), rep: "batao", why: "Sahi spelling 'batao' hai — extra o galat hai.", kind: "roman" },
+    { re: W("kyaa"), rep: "kya", why: "Sahi spelling 'kya' hai — extra a galat hai.", kind: "roman" },
+    { re: W("or"), rep: "aur", why: "Hinglish me 'aur' likha jata hai — 'or' English word hai.", kind: "roman" },
+    // ---- Devanagari Hindi (Devanagari present only) ----
+    { re: D("चाहिये"), rep: "चाहिए", why: "सही वर्तनी 'चाहिए' है — 'चाहिये' गलत लिखा जाता है।", kind: "dev" },
+    { re: D("जायेगा"), rep: "जाएगा", why: "सही वर्तनी 'जाएगा' है — 'जायेगा' गलत है।", kind: "dev" },
+    { re: D("आयेगा"), rep: "आएगा", why: "सही वर्तनी 'आएगा' है।", kind: "dev" },
+    { re: D("खायेगा"), rep: "खाएगा", why: "सही वर्तनी 'खाएगा' है।", kind: "dev" },
+    { re: D("जायेंगे"), rep: "जाएंगे", why: "सही वर्तनी 'जाएंगे' है।", kind: "dev" },
+    { re: D("गयी"), rep: "गई", why: "सही वर्तनी 'गई' है — 'गयी' पुरानी/गलत वर्तनी है।", kind: "dev" },
+    { re: D("हुयी"), rep: "हुई", why: "सही वर्तनी 'हुई' है।", kind: "dev" },
+    { re: D("आयी"), rep: "आई", why: "सही वर्तनी 'आई' है।", kind: "dev" },
+    { re: D("गये"), rep: "गए", why: "सही वर्तनी 'गए' है।", kind: "dev" },
+    { re: D("हुये"), rep: "हुए", why: "सही वर्तनी 'हुए' है।", kind: "dev" },
+    { re: D("आये"), rep: "आए", why: "सही वर्तनी 'आए' है।", kind: "dev" },
+    { re: D("नही"), rep: "नहीं", why: "सही वर्तनी 'नहीं' है — चंद्रबिंदु (ँ) लगता है।", kind: "dev" },
+    { re: D("लिये"), rep: "लिए", why: "सही वर्तनी 'लिए' है।", kind: "dev" },
+    { re: D("हुवा"), rep: "हुआ", why: "सही वर्तनी 'हुआ' है।", kind: "dev" },
+    { re: D("क्यूँ"), rep: "क्यों", why: "सही वर्तनी 'क्यों' है।", kind: "dev" },
+    { re: D("क्यो"), rep: "क्यों", why: "सही वर्तनी 'क्यों' है।", kind: "dev" },
+    { re: D("जाये"), rep: "जाए", why: "सही वर्तनी 'जाए' है।", kind: "dev" },
+    { re: D("कीजिये"), rep: "कीजिए", why: "सही वर्तनी 'कीजिए' है।", kind: "dev" },
+    { re: D("लीजिये"), rep: "लीजिए", why: "सही वर्तनी 'लीजिए' है।", kind: "dev" },
+    { re: D("दीजिये"), rep: "दीजिए", why: "सही वर्तनी 'दीजिए' है।", kind: "dev" },
+    { re: D("करीये"), rep: "करिए", why: "सही वर्तनी 'करिए' है।", kind: "dev" },
+    { re: D("मैं है"), rep: "मैं हूँ", why: "'मैं' के साथ 'हूँ' आता है, 'है' नहीं।", kind: "dev" },
+    { re: D("मैं हैं"), rep: "मैं हूँ", why: "'मैं' के साथ 'हूँ' आता है, 'हैं' नहीं।", kind: "dev" },
+    { re: D("मैं जाता है"), rep: "मैं जाता हूँ", why: "'मैं' के साथ 'जाता हूँ' आता है, 'जाता है' नहीं।", kind: "dev" },
+    { re: D("मैं जाती है"), rep: "मैं जाती हूँ", why: "'मैं' के साथ 'जाती हूँ' आता है, 'जाती है' नहीं।", kind: "dev" },
+    { re: D("मैं जाता हैं"), rep: "मैं जाता हूँ", why: "'मैं' के साथ 'जाता हूँ' आता है।", kind: "dev" },
+    { re: D("मैं जाती हैं"), rep: "मैं जाती हूँ", why: "'मैं' के साथ 'जाती हूँ' आता है।", kind: "dev" },
+    { re: D("मैं करता है"), rep: "मैं करता हूँ", why: "'मैं' के साथ 'करता हूँ' आता है, 'करता है' नहीं।", kind: "dev" },
+    { re: D("मैं करती है"), rep: "मैं करती हूँ", why: "'मैं' के साथ 'करती हूँ' आता है, 'करती है' नहीं।", kind: "dev" },
+    { re: D("मैं खाता है"), rep: "मैं खाता हूँ", why: "'मैं' के साथ 'खाता हूँ' आता है, 'खाता है' नहीं।", kind: "dev" },
+    { re: D("तुम है"), rep: "तुम हो", why: "'तुम' के साथ 'हो' आता है, 'है' नहीं।", kind: "dev" },
+    { re: D("अच्छा किताब"), rep: "अच्छी किताब", why: "'किताब' स्त्रीलिंग है, इसलिए 'अच्छी किताब' होता है।", kind: "dev" },
+    { re: D("बड़ा किताब"), rep: "बड़ी किताब", why: "'किताब' स्त्रीलिंग है, इसलिए 'बड़ी किताब' होता है।", kind: "dev" },
+    { re: D("छोटा किताब"), rep: "छोटी किताब", why: "'किताब' स्त्रीलिंग है, इसलिए 'छोटी किताब' होता है।", kind: "dev" },
+    { re: D("नया किताब"), rep: "नई किताब", why: "'किताब' स्त्रीलिंग है, इसलिए 'नई किताब' होता है।", kind: "dev" },
+    { re: D("अच्छा लड़की"), rep: "अच्छी लड़की", why: "'लड़की' स्त्रीलिंग है, इसलिए 'अच्छी लड़की' होता है।", kind: "dev" },
+    { re: D("मे"), rep: "में", why: "सही वर्तनी 'में' है — 'मे' अधूरा है।", kind: "dev" }
+  ];
+
+  var ROMAN_MARKERS = /\b(mene|maine|mujhe|muje|aapko|apko|tujhe|tuje|hai|tha|thi|kya|kyu|kyun|nahi|acha|accha|bhot|bohot|kaise|kahan|kab|abhi|yahan|wahan|phir|fir|lekin|kyunki|matlab|samajh|samaj|batao|karo|raha|rahi|rahe|aaj|kal|subah|zaroor|theek)\b/i;
+  var DEV_RE = /[\u0900-\u097F]/;
+
+  function detectMode(text) {
+    var hasDev = DEV_RE.test(text);
+    if (hasDev) return "hi";
+    if (ROMAN_MARKERS.test(text)) return "hinglish";
+    return "en";
+  }
+
+  // Returns errors: [{start, end, wrong, right, why, src}]
+  function checkBuiltIn(text) {
+    var mode = detectMode(text);
+    var hasDev = mode === "hi";
+    var errors = [];
+    for (var i = 0; i < RULES.length; i++) {
+      var rule = RULES[i];
+      if (rule.kind === "roman" && mode !== "hinglish") continue;
+      if (rule.kind === "dev" && !hasDev) continue;
+      var re = rule.re;
+      re.lastIndex = 0;
+      var m;
+      while ((m = re.exec(text)) !== null) {
+        var prefixLen = 0;
+        var wrong, start;
+        if (rule.kind === "dev") {
+          // Group 1 = separator, Group 2 = wrong phrase
+          prefixLen = m[1] ? m[1].length : 0;
+          wrong = m[2];
+          start = m.index + prefixLen;
+        } else {
+          wrong = m[0];
+          start = m.index;
+        }
+        var right = typeof rule.rep === "function" ? rule.rep(m) : rule.rep;
+        right = matchCase(wrong, right);
+        if (right === wrong) continue;
+        errors.push({ start: start, end: start + wrong.length, wrong: wrong, right: right, why: rule.why, src: "built-in" });
+        if (m[0].length === 0) re.lastIndex++;
+      }
+    }
+    errors.sort(function (a, b) { return a.start - b.start || (b.end - b.start) - (a.end - a.start); });
+    var kept = [];
+    var lastEnd = -1;
+    for (var j = 0; j < errors.length; j++) {
+      if (errors[j].start >= lastEnd) { kept.push(errors[j]); lastEnd = errors[j].end; }
+    }
+    return kept;
+  }
+
+  function correctText(text, errors) {
+    var out = text;
+    for (var i = errors.length - 1; i >= 0; i--) {
+      var e = errors[i];
+      out = out.slice(0, e.start) + e.right + out.slice(e.end);
+    }
+    return out;
+  }
+
+  function overlaps(a, b) { return a.start < b.end && b.start < a.end; }
+
+  var ISSUE_HI = {
+    misspelling: "Spelling galti",
+    grammar: "Grammar galti",
+    typographical: "Typing galti",
+    style: "Style",
+    "non-conformance": "Style",
+    other: "Galti"
+  };
+
+  // LanguageTool free public API — English only (no Hindi support, verified).
+  // Returns { matches: [...], ok: true } or { matches: [], ok: false, error }.
+  function checkLanguageTool(text, fetchFn, timeoutMs) {
+    var f = fetchFn || (typeof fetch !== "undefined" ? fetch : null);
+    if (!f) return Promise.resolve({ matches: [], ok: false, error: "no-fetch" });
+    var ctrl = null, timer = null;
+    try {
+      if (typeof AbortController !== "undefined") {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 15000);
+      }
+    } catch (e) { /* ignore */ }
+    var body = "text=" + encodeURIComponent(text) + "&language=auto";
+    var p = f("https://api.languagetool.org/v2/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body,
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var list = [];
+      (data.matches || []).forEach(function (mt) {
+        if (!mt.replacements || !mt.replacements.length) return;
+        var wrong = text.slice(mt.offset, mt.offset + mt.length);
+        var right = mt.replacements[0].value;
+        if (!wrong || right === wrong) return;
+        var label = ISSUE_HI[(mt.rule && mt.rule.issueType) || "other"] || "Galti";
+        list.push({
+          start: mt.offset, end: mt.offset + mt.length, wrong: wrong, right: right,
+          why: label + ": " + (mt.message || "LanguageTool ne galti pakdi."),
+          src: "languagetool"
+        });
+      });
+      return { matches: list, ok: true };
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      return { matches: [], ok: false, error: String(err && err.message || err) };
+    });
+    return p;
+  }
+
+  // Full check: built-in + LanguageTool (English only).
+  // LanguageTool is called ONLY for pure-English text: with language=auto it
+  // mistakes Roman Hindi for English and "corrects" real Hinglish words
+  // (aapko->capo, kal->KAL, tha->they — verified 6 Dec 2026), so for Hinglish
+  // and Devanagari Hindi we use the built-in list only.
+  function checkAll(text, fetchFn) {
+    var builtIn = checkBuiltIn(text);
+    var mode = detectMode(text);
+    if (mode !== "en") {
+      var note = mode === "hi"
+        ? "Hindi (Devanagari) ke liye built-in list se check kiya gaya — LanguageTool free API Hindi support nahi karta."
+        : "Hinglish ke liye built-in list se check kiya gaya — LanguageTool Roman Hindi ko English samajh kar galat kar deta hai, isliye online check band rakha hai.";
+      return Promise.resolve({
+        mode: mode,
+        errors: builtIn,
+        corrected: correctText(text, builtIn),
+        ltOk: false,
+        ltError: null,
+        notes: note
+      });
+    }
+    return checkLanguageTool(text, fetchFn).then(function (lt) {
+      var merged = builtIn.slice();
+      if (lt.ok) {
+        lt.matches.forEach(function (m) {
+          var dup = merged.some(function (e) { return overlaps(e, m); });
+          if (!dup) merged.push(m);
+        });
+      }
+      merged.sort(function (a, b) { return a.start - b.start; });
+      return {
+        mode: mode,
+        errors: merged,
+        corrected: correctText(text, merged),
+        ltOk: lt.ok,
+        ltError: lt.error || null,
+        notes: lt.ok ? "" : "Online check nahi ho paya (internet/LanguageTool issue) — sirf built-in list se check kiya gaya."
+      };
+    });
+  }
+
+  var api = {
+    RULES: RULES,
+    detectMode: detectMode,
+    checkBuiltIn: checkBuiltIn,
+    correctText: correctText,
+    checkLanguageTool: checkLanguageTool,
+    checkAll: checkAll
+  };
+
+  root.ChatSudharak = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var CS = window.ChatSudharak;
+
+  var input = document.getElementById("input");
+  var checkBtn = document.getElementById("checkBtn");
+  var clearBtn = document.getElementById("clearBtn");
+  var statusEl = document.getElementById("status");
+  var resultCard = document.getElementById("resultCard");
+  var countEl = document.getElementById("count");
+  var highlightEl = document.getElementById("highlight");
+  var cardsEl = document.getElementById("cards");
+  var correctedEl = document.getElementById("corrected");
+  var copyBtn = document.getElementById("copyBtn");
+  var copyOk = document.getElementById("copyOk");
+
+  var SAMPLES = {
+    en: "I recieve your message yesterday. Their going to loose the match because your not ready.",
+    hi: "मुझे किताब चाहिये। मैं जाता है। वह बहुत अच्छा किताब है।",
+    hinglish: "mene aapko kal message kiya tha. muje thik se samaj nahi aaya, aap kyu nahi aaye?"
+  };
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function render(text, res) {
+    resultCard.classList.remove("hidden");
+    var n = res.errors.length;
+    countEl.textContent = n === 0 ? "🎉 Koi galti nahi mili — text bilkul sahi hai!" : "⚠️ " + n + (n === 1 ? " galti mili" : " galtiyan mili");
+    // Highlighted original text
+    var html = "";
+    var pos = 0;
+    res.errors.forEach(function (e, i) {
+      html += esc(text.slice(pos, e.start));
+      html += '<mark class="err" data-i="' + i + '">' + esc(text.slice(e.start, e.end)) + "</mark>";
+      pos = e.end;
+    });
+    html += esc(text.slice(pos));
+    highlightEl.innerHTML = html;
+    // Error cards
+    cardsEl.innerHTML = "";
+    res.errors.forEach(function (e, i) {
+      var div = document.createElement("div");
+      div.className = "err-card";
+      div.id = "card-" + i;
+      div.innerHTML =
+        '<div><span class="wrong">' + esc(e.wrong) + '</span><span class="arrow">→</span><span class="right">' + esc(e.right) + "</span></div>" +
+        '<div class="why">' + esc(e.why) + "</div>" +
+        '<div class="src">Source: ' + (e.src === "languagetool" ? "LanguageTool (online)" : "Built-in list") + "</div>";
+      cardsEl.appendChild(div);
+    });
+    correctedEl.value = res.corrected;
+    copyOk.classList.add("hidden");
+    statusEl.innerHTML = res.notes ? '<span class="note">ℹ️ ' + esc(res.notes) + "</span>" : "";
+    try { resultCard.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { /* old browsers */ }
+  }
+
+  function doCheck() {
+    var text = input.value.trim();
+    if (!text) {
+      statusEl.innerHTML = '<span class="note">⚠️ Pehle kuch likho — ya neeche se koi example dabao.</span>';
+      resultCard.classList.add("hidden");
+      return;
+    }
+    checkBtn.disabled = true;
+    checkBtn.textContent = "Check ho raha hai…";
+    statusEl.textContent = "Check ho raha hai…";
+    CS.checkAll(text).then(function (res) {
+      checkBtn.disabled = false;
+      checkBtn.textContent = "✓ Check karo";
+      render(text, res);
+    }).catch(function () {
+      checkBtn.disabled = false;
+      checkBtn.textContent = "✓ Check karo";
+      statusEl.innerHTML = '<span class="note">⚠️ Kuch gadbad ho gayi — dobara try karo.</span>';
+    });
+  }
+
+  checkBtn.addEventListener("click", doCheck);
+  clearBtn.addEventListener("click", function () {
+    input.value = "";
+    resultCard.classList.add("hidden");
+    statusEl.textContent = "";
+    input.focus();
+  });
+
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      input.value = SAMPLES[chip.getAttribute("data-ex")] || "";
+      input.focus();
+      doCheck();
+    });
+  });
+
+  highlightEl.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t && t.classList && t.classList.contains("err")) {
+      var card = document.getElementById("card-" + t.getAttribute("data-i"));
+      if (card) {
+        document.querySelectorAll("mark.err").forEach(function (m) { m.classList.remove("active"); });
+        t.classList.add("active");
+        try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { /* old browsers */ }
+        card.style.background = "#fffbeb";
+        setTimeout(function () { card.style.background = ""; }, 1200);
+      }
+    }
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = correctedEl.value;
+    function done() {
+      copyOk.classList.remove("hidden");
+      setTimeout(function () { copyOk.classList.add("hidden"); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy() {
+      correctedEl.focus();
+      correctedEl.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* ignore */ }
+    }
+  });
+})();
+</script>
+</body>
+</html>
